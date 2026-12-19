@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.networkoptional.gobbleclock</id>
+  <name>Gobble Clock</name>
+  <summary>Thanksgiving turkey cooking scheduler</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="com.networkoptional">
+    <name>Dennis Ayotte</name>
+  </developer>
+  <developer_name>Dennis Ayotte</developer_name>
+  <update_contact>dennis@networkoptional.com</update_contact>
+  <description>
+    <p>Gobble Clock plans every step of a slow cooked Thanksgiving turkey from its weight and the time you want to carve. It follows the method from howtocookathanksgivingturkey.com: 20 minutes at 475°F, then 20 minutes per pound at 250°F.</p>
+    <ul>
+      <li>Full schedule from turkey weight and carve time</li>
+      <li>Thaw planner that tells you when to move the turkey to the refrigerator</li>
+      <li>Cooking mode with a countdown and a reminder at every step</li>
+      <li>Printable checklist for the refrigerator door</li>
+      <li>Calendar export and a history of every year's turkey</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">gobbleclock.desktop</launchable>
+  <replaces>
+    <id>com.thecaptaindumbass.gobbleclock</id>
+    <id>dev.quietwire.gobbleclock</id>
+  </replaces>
+  <url type="homepage">https://networkoptional.com/gobbleclock/</url>
+  <url type="vcs-browser">https://github.com/NetworkOptional/GobbleClock</url>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.2.0" date="2026-12-06"/>
+    <release version="1.1.2" date="2026-12-03"/>
+    <release version="1.1.1" date="2026-11-29"/>
+    <release version="1.1.0" date="2026-11-23"/>
+    <release version="1.0.0" date="2026-11-23"/>
+    <release version="0.1.3" date="2026-11-23"/>
+    <release version="0.1.2" date="2026-11-23"/>
+    <release version="0.1.1" date="2026-11-23"/>
+    <release version="0.1.0" date="2026-11-23"/>
+  </releases>
+</component>
