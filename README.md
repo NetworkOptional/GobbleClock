@@ -94,14 +94,14 @@ Download the files from the [latest release](https://github.com/NetworkOptional/
 ### Debian and Ubuntu
 
 ```sh
-sudo apt install ./gobbleclock_1.2.0_amd64.deb
+sudo apt install ./gobbleclock_1.2.1_amd64.deb
 ```
 
 Your data lives in `~/.local/share/com.networkoptional.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 used `~/.local/share/com.thecaptaindumbass.gobbleclock`. The Network Optional version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old folders.
 
 ### Windows 11
 
-Run `gobbleclock_1.2.0_x64-setup.exe`. It installs for your user only and does not need administrator rights. The MSI file is there for anyone who prefers it.
+Run `gobbleclock_1.2.1_x64-setup.exe`. It installs for your user only and does not need administrator rights. The MSI file is there for anyone who prefers it.
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -117,7 +117,14 @@ Gobble Clock never asks for your email. GitHub sends these notifications under i
 
 ## Build
 
-See `AGENTS.md`.
+Requirements: Rust stable, the `wasm32-unknown-unknown` target, `trunk`, `tauri-cli` 2 and the Tauri Linux dependencies.
+
+```sh
+cargo test --workspace --exclude gc-ui
+cd crates/gobbleclock && cargo tauri build
+```
+
+The Debian package is written to `target/release/bundle/deb/`. On Windows, `cargo tauri build` writes the setup `.exe` and `.msi` under `target/release/bundle/`.
 
 ## Credits
 
