@@ -2,7 +2,7 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
-## Unreleased
+## 1.2.1
 
 - The app ID is now com.networkoptional.gobbleclock. On first start, Gobble Clock copies settings, history and a cook in progress from com.thecaptaindumbass.gobbleclock or dev.quietwire.gobbleclock and leaves the old folders as backups
 - Project links and package metadata now use Network Optional and networkoptional.com

@@ -1350,7 +1350,7 @@ dependencies = [
 
 [[package]]
 name = "gc-core"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "jiff 1.1.0",
  "serde",
@@ -1359,7 +1359,7 @@ dependencies = [
 
 [[package]]
 name = "gc-ui"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "gc-core",
  "jiff 1.1.0",
@@ -1622,7 +1622,7 @@ dependencies = [
 
 [[package]]
 name = "gobbleclock"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "gc-core",
  "jiff 1.1.0",
