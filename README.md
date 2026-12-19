@@ -89,7 +89,7 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 
 ## Install
 
-Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `SHA256SUMS` lists the checksum of each file.
+Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `gobbleclock_1.2.1_SHA256SUMS.txt` lists the checksum of each file.
 
 ### Debian and Ubuntu
 
@@ -147,7 +147,7 @@ Sources: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/s
 
 ## Code signing
 
-The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `SHA256SUMS` from the same release to make sure it is the file that was published.
+The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `gobbleclock_1.2.1_SHA256SUMS.txt` from the same release to make sure it is the file that was published.
 
 ## Privacy
 
