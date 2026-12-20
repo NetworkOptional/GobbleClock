@@ -1,6 +1,6 @@
 # Gobble Clock
 
-Network Optional desktop app for Windows 11, Debian 13 and Ubuntu that plans every step of a slow cooked Thanksgiving turkey. Enter the weight and the time you want to carve, and Gobble Clock works backward to tell you when to take the turkey out of the refrigerator, when it goes in the oven and when to turn the oven down. It runs entirely on your own machine.
+Network Optional™ desktop app for Windows 11, Debian 13 and Ubuntu that plans every step of a slow cooked Thanksgiving turkey. Enter the weight and the time you want to carve, and Gobble Clock works backward to tell you when to take the turkey out of the refrigerator, when it goes in the oven and when to turn the oven down. It runs entirely on your own machine.
 
 Website: [networkoptional.com/gobbleclock](https://networkoptional.com/gobbleclock/)
 
@@ -97,7 +97,7 @@ Download the files from the [latest release](https://github.com/NetworkOptional/
 sudo apt install ./gobbleclock_1.2.1_amd64.deb
 ```
 
-Your data lives in `~/.local/share/com.networkoptional.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 used `~/.local/share/com.thecaptaindumbass.gobbleclock`. The Network Optional version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old folders.
+Your data lives in `~/.local/share/com.networkoptional.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 used `~/.local/share/com.thecaptaindumbass.gobbleclock`. The Network Optional™ version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old folders.
 
 ### Windows 11
 
@@ -105,7 +105,7 @@ Run `gobbleclock_1.2.1_x64-setup.exe`. It installs for your user only and does n
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
-Your data lives in `%APPDATA%\com.networkoptional.gobbleclock`. Uninstalling leaves it in place. Version 1.1.2 and earlier kept it in `%APPDATA%\dev.quietwire.gobbleclock`. Version 1.2.0 used `%APPDATA%\com.thecaptaindumbass.gobbleclock`. The Network Optional version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old data folders. The matching old folders under `%LOCALAPPDATA%` only hold window cache.
+Your data lives in `%APPDATA%\com.networkoptional.gobbleclock`. Uninstalling leaves it in place. Version 1.1.2 and earlier kept it in `%APPDATA%\dev.quietwire.gobbleclock`. Version 1.2.0 used `%APPDATA%\com.thecaptaindumbass.gobbleclock`. The Network Optional™ version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old data folders. The matching old folders under `%LOCALAPPDATA%` only hold window cache.
 
 ## Get new releases
 
@@ -160,3 +160,5 @@ Gobble Clock is designed and maintained by Dennis Ayotte. He decides what it doe
 ## License
 
 Copyright (C) 2026 Dennis Ayotte. GPL-3.0-or-later. See `LICENSE`.
+
+Network Optional™ is a trademark of Dennis Ayotte. U.S. Trademark Application Serial No. 50280315 is pending.
