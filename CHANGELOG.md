@@ -2,6 +2,12 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
+## 1.2.2
+
+- Update awareness in Settings: a manual Check now button and optional automatic checks once a day or once a week, off by default. The first check asks for explicit network approval and withdrawal turns automatic checks back off. The check reads the public GitHub release listing and nothing more: it never downloads, never installs and sends nothing about you. Downloading, checksum verification and installing stay manual and deliberate, because an update channel that fetches code on its own is how supply chain attacks succeed
+- A gold vX.Y.Z available note appears in the header when a newer release exists and opens the release page in the browser
+- The Windows build now ships only the NSIS per-user installer. The MSI is dropped
+
 ## 1.2.1
 
 - The app ID is now com.networkoptional.gobbleclock. On first start, Gobble Clock copies settings, history and a cook in progress from com.thecaptaindumbass.gobbleclock or dev.quietwire.gobbleclock and leaves the old folders as backups

@@ -3,6 +3,7 @@
 mod commands;
 mod reminders;
 mod store;
+mod updates;
 
 use std::sync::Mutex;
 
@@ -40,8 +41,9 @@ fn main() {
             }
             std::fs::create_dir_all(&dir)?;
             let data = store::Data::load(&dir);
-            app.manage(commands::AppState { dir, data: Mutex::new(data) });
+            app.manage(commands::AppState { dir: dir.clone(), data: Mutex::new(data) });
             reminders::start(app.handle().clone());
+            updates::start_timer(dir.clone());
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -65,6 +67,12 @@ fn main() {
             commands::export_schedule,
             commands::print_page,
             commands::open_link,
+            commands::get_update_state,
+            commands::check_updates_now,
+            commands::get_update_consent,
+            commands::set_update_consent,
+            commands::get_update_check_interval,
+            commands::set_update_check_interval,
             commands::quit_app,
         ])
         .run(tauri::generate_context!())

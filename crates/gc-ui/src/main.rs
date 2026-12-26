@@ -258,6 +258,18 @@ fn App() -> impl IntoView {
     let quit_prompt = RwSignal::new(false);
     tauri::listen("close-requested", move |_| quit_prompt.set(true));
 
+    let update_avail = RwSignal::new(None::<(String, String)>);
+    let poll_updates = move || {
+        spawn_local(async move {
+            if let Ok(u) = api::get_update_state().await {
+                let avail = if u.newer { u.latest.clone().zip(u.url.clone()) } else { None };
+                update_avail.set(avail);
+            }
+        });
+    };
+    poll_updates();
+    set_interval(poll_updates, Duration::from_secs(300));
+
     Effect::new(move |_| {
         let theme = ctx.settings.with(|s| s.theme.clone());
         if let Some(root) = document().document_element() {
@@ -291,6 +303,24 @@ fn App() -> impl IntoView {
                             }
                         })
                         .collect_view()}
+                    {move || {
+                        update_avail.get().map(|(v, url)| {
+                            view! {
+                                <button
+                                    class="tab update-available"
+                                    title="A newer Gobble Clock release exists. Opens the release page in your browser; Gobble Clock never downloads or installs anything itself."
+                                    on:click=move |_| {
+                                        let url = url.clone();
+                                        spawn_local(async move {
+                                            let _ = api::open_link(&url).await;
+                                        });
+                                    }
+                                >
+                                    {format!("v{v} available")}
+                                </button>
+                            }
+                        })
+                    }}
                 </nav>
             </header>
             <main>

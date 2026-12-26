@@ -89,19 +89,19 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 
 ## Install
 
-Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `gobbleclock_1.2.1_SHA256SUMS.txt` lists the checksum of each file.
+Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `gobbleclock_1.2.2_SHA256SUMS.txt` lists the checksum of each file.
 
 ### Debian and Ubuntu
 
 ```sh
-sudo apt install ./gobbleclock_1.2.1_amd64.deb
+sudo apt install ./gobbleclock_1.2.2_amd64.deb
 ```
 
 Your data lives in `~/.local/share/com.networkoptional.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 used `~/.local/share/com.thecaptaindumbass.gobbleclock`. The Network Optional™ version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old folders.
 
 ### Windows 11
 
-Run `gobbleclock_1.2.1_x64-setup.exe`. It installs for your user only and does not need administrator rights. The MSI file is there for anyone who prefers it.
+Run `gobbleclock_1.2.2_x64-setup.exe`. It installs for your user only and does not need administrator rights.
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -109,7 +109,9 @@ Your data lives in `%APPDATA%\com.networkoptional.gobbleclock`. Uninstalling lea
 
 ## Get new releases
 
-To hear when a new version comes out, click **Watch** at the top of the [GitHub page](https://github.com/NetworkOptional/GobbleClock), choose **Custom**, check **Releases** and click **Apply**. You need a free GitHub account. Without one, add the [releases feed](https://github.com/NetworkOptional/GobbleClock/releases.atom) to any feed reader.
+The easiest way is inside the app. Settings has an App updates card with a **Check now** button and optional automatic checks once a day or once a week, off by default. The first check asks for your explicit network approval, a gold note in the header tells you when a newer release exists and the release page opens in your browser. The check only reads the public GitHub release listing: the app never downloads and never installs anything itself. Downloading, verifying the checksums and installing stay manual and deliberate, because an update channel that fetches code on its own is exactly how supply chain attacks succeed. Withdrawing the approval turns automatic checks back off, and without approval the app makes no update check traffic at all.
+
+To hear about new versions outside the app, click **Watch** at the top of the [GitHub page](https://github.com/NetworkOptional/GobbleClock), choose **Custom**, check **Releases** and click **Apply**. You need a free GitHub account. Without one, add the [releases feed](https://github.com/NetworkOptional/GobbleClock/releases.atom) to any feed reader.
 
 If you find Gobble Clock useful, you're welcome to star it on GitHub. Stars help other people find it. Questions, problems and ideas are welcome in [issues](https://github.com/NetworkOptional/GobbleClock/issues).
 
@@ -147,11 +149,11 @@ Sources: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/s
 
 ## Code signing
 
-The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `gobbleclock_1.2.1_SHA256SUMS.txt` from the same release to make sure it is the file that was published.
+The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `gobbleclock_1.2.2_SHA256SUMS.txt` from the same release to make sure it is the file that was published.
 
 ## Privacy
 
-Gobble Clock does not send any information to other computers unless you ask it to. If the PC does not already have Microsoft's WebView2 runtime, the Windows installer downloads it from Microsoft.
+Gobble Clock does not send any information to other computers unless you ask it to. The optional update check contacts GitHub for the public release listing and only ever runs after your explicit approval, which you can withdraw in Settings at any time. If the PC does not already have Microsoft's WebView2 runtime, the Windows installer downloads it from Microsoft.
 
 ## How this project is made
 

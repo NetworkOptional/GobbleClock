@@ -35,11 +35,34 @@ fn number_field(ctx: Ctx, label: &'static str, unit: &'static str, get: fn(&Sett
     }
 }
 
+fn fmt_ts(ts: i64) -> String {
+    jiff::Timestamp::from_second(ts)
+        .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::system()).strftime("%Y-%m-%d %H:%M").to_string())
+        .unwrap_or_else(|_| "never".to_string())
+}
+
 #[component]
 pub fn SettingsPanel() -> impl IntoView {
     let ctx = use_context::<Ctx>().expect("ctx");
     let info = LocalResource::new(api::app_info);
     let custom = move || ctx.settings.with(|s| *s != s.with_default_method());
+
+    let update_state = RwSignal::new(None::<api::UpdateState>);
+    let consent = RwSignal::new(None::<Option<bool>>);
+    let interval = RwSignal::new(0u32);
+    let checking = RwSignal::new(false);
+    let ask_consent = RwSignal::new(false);
+    spawn_local(async move {
+        if let Ok(u) = api::get_update_state().await {
+            update_state.set(Some(u));
+        }
+        if let Ok(c) = api::get_update_consent().await {
+            consent.set(Some(c));
+        }
+        if let Ok(i) = api::get_update_check_interval().await {
+            interval.set(i);
+        }
+    });
 
     view! {
         <div class="settings-grid">
@@ -167,6 +190,138 @@ pub fn SettingsPanel() -> impl IntoView {
                     </button>
                 </div>
             </details>
+            <section class="card form">
+                <h2>"App updates"</h2>
+                <p class="muted small">
+                    "Gobble Clock can tell you when a newer release exists. The check asks GitHub for the public release listing and nothing more: it never downloads, never installs and sends nothing about you. Downloading, verifying the checksums and installing stay manual and deliberate, because an update channel that fetches code on its own is exactly how supply chain attacks succeed."
+                </p>
+                <label>
+                    "Automatic checks"
+                    <select prop:value=move || interval.get().to_string() on:change=move |ev| {
+                        let v = event_target_value(&ev).parse::<u32>().unwrap_or(0);
+                        if v > 0 && consent.get_untracked() != Some(Some(true)) {
+                            ask_consent.set(true);
+                            return;
+                        }
+                        spawn_local(async move {
+                            match api::set_update_check_interval(v).await {
+                                Ok(()) => interval.set(v),
+                                Err(e) => ctx.fail(e),
+                            }
+                        });
+                    }>
+                        <option value="0">"Off, manual only"</option>
+                        <option value="1440">"Once a day"</option>
+                        <option value="10080">"Once a week"</option>
+                    </select>
+                </label>
+                <div class="actions">
+                    <button
+                        class="btn"
+                        disabled=move || checking.get()
+                        title="Ask GitHub whether a newer release exists, with your approval"
+                        on:click=move |_| {
+                            if consent.get_untracked() != Some(Some(true)) {
+                                ask_consent.set(true);
+                                return;
+                            }
+                            checking.set(true);
+                            spawn_local(async move {
+                                match api::check_updates_now().await {
+                                    Ok(u) => update_state.set(Some(u)),
+                                    Err(e) => ctx.fail(e),
+                                }
+                                checking.set(false);
+                            });
+                        }
+                    >
+                        {move || if checking.get() { "Checking..." } else { "Check now" }}
+                    </button>
+                    <Show when=move || consent.get() == Some(Some(true))>
+                        <button
+                            class="btn"
+                            title="Take back the network approval and turn automatic checks off"
+                            on:click=move |_| {
+                                spawn_local(async move {
+                                    if api::set_update_consent(false).await.is_ok() {
+                                        consent.set(Some(Some(false)));
+                                        interval.set(0);
+                                        ctx.say("Network approval withdrawn. Gobble Clock makes no update check traffic.");
+                                    }
+                                });
+                            }
+                        >
+                            "Withdraw approval"
+                        </button>
+                    </Show>
+                </div>
+                {move || {
+                    update_state.get().map(|u| {
+                        let when = if u.checked_at > 0 { fmt_ts(u.checked_at) } else { "never".to_string() };
+                        if let Some(err) = u.error.clone() {
+                            view! { <p class="notice caution small">{format!("Last check failed: {err}")}</p> }.into_any()
+                        } else if u.newer {
+                            let url = u.url.clone();
+                            view! {
+                                <p class="notice small">
+                                    {format!("Version {} is available (you run {}). ", u.latest.clone().unwrap_or_default(), u.current)}
+                                    <a href="#" on:click=move |ev| {
+                                        ev.prevent_default();
+                                        if let Some(url) = url.clone() {
+                                            spawn_local(async move {
+                                                if let Err(e) = api::open_link(&url).await {
+                                                    ctx.fail(format!("Could not open the release page: {e}"));
+                                                }
+                                            });
+                                        }
+                                    }>"Open the release page"</a>
+                                    {format!(" Checked {when}.")}
+                                </p>
+                            }.into_any()
+                        } else if u.checked_at > 0 {
+                            view! { <p class="muted small">{format!("You are current. Checked {when}.")}</p> }.into_any()
+                        } else {
+                            view! { <p class="muted small">"Never checked. The first check asks for your network approval."</p> }.into_any()
+                        }
+                    })
+                }}
+                <Show when=move || ask_consent.get()>
+                    <div class="modal-back">
+                        <div class="modal">
+                            <h2>"Allow update checks?"</h2>
+                            <p>"Gobble Clock can ask GitHub for the public release listing so you know when a newer version exists. That is the whole exchange: one web request, no identifiers, nothing about you or your data. It never downloads and never installs anything."</p>
+                            <p>"Without your approval the app makes no update check traffic at all, and you can withdraw it here at any time."</p>
+                            <div class="row end">
+                                <button class="btn" on:click=move |_| {
+                                    spawn_local(async move {
+                                        let _ = api::set_update_consent(false).await;
+                                    });
+                                    consent.set(Some(Some(false)));
+                                    ask_consent.set(false);
+                                }>
+                                    "No thanks"
+                                </button>
+                                <button class="btn primary" on:click=move |_| {
+                                    spawn_local(async move {
+                                        if api::set_update_consent(true).await.is_ok() {
+                                            consent.set(Some(Some(true)));
+                                            ask_consent.set(false);
+                                            checking.set(true);
+                                            match api::check_updates_now().await {
+                                                Ok(u) => update_state.set(Some(u)),
+                                                Err(e) => ctx.fail(e),
+                                            }
+                                            checking.set(false);
+                                        }
+                                    });
+                                }>
+                                    "Allow and check now"
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </Show>
+            </section>
             <section class="card about">
                 <h2>"About"</h2>
                 {move || {

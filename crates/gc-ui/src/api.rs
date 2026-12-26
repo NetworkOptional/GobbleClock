@@ -96,3 +96,45 @@ pub async fn open_link(url: &str) -> Result<(), String> {
 pub async fn quit_app() -> Result<(), String> {
     invoke("quit_app", JsValue::UNDEFINED).await
 }
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct UpdateState {
+    pub current: String,
+    pub latest: Option<String>,
+    pub url: Option<String>,
+    pub checked_at: i64,
+    pub newer: bool,
+    pub error: Option<String>,
+}
+
+pub async fn get_update_state() -> Result<UpdateState, String> {
+    invoke("get_update_state", JsValue::UNDEFINED).await
+}
+
+pub async fn check_updates_now() -> Result<UpdateState, String> {
+    invoke("check_updates_now", JsValue::UNDEFINED).await
+}
+
+pub async fn get_update_consent() -> Result<Option<bool>, String> {
+    invoke("get_update_consent", JsValue::UNDEFINED).await
+}
+
+pub async fn set_update_consent(approved: bool) -> Result<(), String> {
+    #[derive(Serialize)]
+    struct A {
+        approved: bool,
+    }
+    invoke("set_update_consent", args(&A { approved })).await
+}
+
+pub async fn get_update_check_interval() -> Result<u32, String> {
+    invoke("get_update_check_interval", JsValue::UNDEFINED).await
+}
+
+pub async fn set_update_check_interval(minutes: u32) -> Result<(), String> {
+    #[derive(Serialize)]
+    struct A {
+        minutes: u32,
+    }
+    invoke("set_update_check_interval", args(&A { minutes })).await
+}
