@@ -89,19 +89,19 @@ Always check the turkey with a meat thermometer. Timing is a guide. The thermome
 
 ## Install
 
-Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `gobbleclock_1.2.2_SHA256SUMS.txt` lists the checksum of each file.
+Download the files from the [latest release](https://github.com/NetworkOptional/GobbleClock/releases/latest). `gobbleclock_1.2.3_SHA256SUMS.txt` lists the checksum of each file.
 
 ### Debian and Ubuntu
 
 ```sh
-sudo apt install ./gobbleclock_1.2.2_amd64.deb
+sudo apt install ./gobbleclock_1.2.3_amd64.deb
 ```
 
 Your data lives in `~/.local/share/com.networkoptional.gobbleclock`. Removing the package leaves it in place. Version 1.1.2 and earlier kept it in `~/.local/share/dev.quietwire.gobbleclock`. Version 1.2.0 used `~/.local/share/com.thecaptaindumbass.gobbleclock`. The Network Optional™ version copies your settings, history and any cook in progress from the newest old folder on first start and leaves the old folders as backups. Once your history looks right, you can delete the old folders.
 
 ### Windows 11
 
-Run `gobbleclock_1.2.2_x64-setup.exe`. It installs for your user only and does not need administrator rights.
+Run `gobbleclock_1.2.3_x64-setup.exe`. It installs for your user only and does not need administrator rights.
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -149,7 +149,7 @@ Sources: [USDA, Turkey Basics: Stuffing](https://www.fsis.usda.gov/food-safety/s
 
 ## Code signing
 
-The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `gobbleclock_1.2.2_SHA256SUMS.txt` from the same release to make sure it is the file that was published.
+The Windows installers are not code signed, so Windows may show "Windows protected your PC". Before you run one, check it against `gobbleclock_1.2.3_SHA256SUMS.txt` from the same release to make sure it is the file that was published.
 
 ## Privacy
 

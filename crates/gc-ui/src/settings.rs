@@ -66,6 +66,7 @@ pub fn SettingsPanel() -> impl IntoView {
 
     view! {
         <div class="settings-grid">
+            <div class="settings-col">
             <section class="card form">
                 <h2>"Preferences"</h2>
                 <label>
@@ -190,6 +191,8 @@ pub fn SettingsPanel() -> impl IntoView {
                     </button>
                 </div>
             </details>
+            </div>
+            <div class="settings-col">
             <section class="card form">
                 <h2>"App updates"</h2>
                 <p class="muted small">
@@ -366,6 +369,7 @@ pub fn SettingsPanel() -> impl IntoView {
                     "Cooking method from howtocookathanksgivingturkey.com. Copyright (C) 2026 Dennis Ayotte. GPL-3.0-or-later."
                 </p>
             </section>
+            </div>
         </div>
     }
 }

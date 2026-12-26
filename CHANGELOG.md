@@ -2,6 +2,10 @@
 
 Gobble Clock follows semantic versioning. Versions below 1.0.0 are pre-release builds.
 
+## 1.2.3
+
+- Settings is regrouped into two columns: Preferences with the advanced cooking method beneath on the left, App updates and About on the right, so every card is visible without scrolling
+
 ## 1.2.2
 
 - Update awareness in Settings: a manual Check now button and optional automatic checks once a day or once a week, off by default. The first check asks for explicit network approval and withdrawal turns automatic checks back off. The check reads the public GitHub release listing and nothing more: it never downloads, never installs and sends nothing about you. Downloading, checksum verification and installing stay manual and deliberate, because an update channel that fetches code on its own is how supply chain attacks succeed
